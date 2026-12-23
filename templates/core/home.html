@@ -1,0 +1,610 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Prakruthi Living | Naturally Yours. Sustainably Ours.
+{% endblock %}
+
+{% block content %}
+
+<!-- =====================================
+     DYNAMIC HERO BANNER
+===================================== -->
+
+<section class="hero-wrap">
+    <div class="container">
+
+        {% if hero_slides %}
+
+        <div class="hero-banner dynamic-hero" id="heroSlider">
+
+            {% for slide in hero_slides %}
+
+            <div class="hero-slide {% if forloop.first %}active{% endif %}">
+
+                <div class="hero-copy">
+
+                    {% if slide.eyebrow %}
+                    <span class="eyebrow">
+                        {{ slide.eyebrow }}
+                    </span>
+                    {% endif %}
+
+                    <h1>
+                        {{ slide.title|linebreaksbr }}
+                    </h1>
+
+                    {% if slide.subtitle %}
+                    <p>{{ slide.subtitle }}</p>
+                    {% endif %}
+
+                    {% if slide.button_text %}
+                    <a class="btn-primary-custom"
+                       href="{{ slide.button_url }}">
+                        {{ slide.button_text }}
+                        <span>→</span>
+                    </a>
+                    {% endif %}
+
+                </div>
+
+                <div class="hero-art">
+                    <img
+                        src="{{ slide.image.url }}"
+                        alt="{{ slide.name }}"
+                    >
+                </div>
+
+                <span class="leaf leaf-one">✿</span>
+                <span class="leaf leaf-two">✿</span>
+
+            </div>
+
+            {% endfor %}
+
+            {% if hero_slides|length > 1 %}
+            <div class="hero-dots">
+
+                {% for slide in hero_slides %}
+
+                <button
+                    type="button"
+                    class="hero-dot {% if forloop.first %}active{% endif %}"
+                    data-slide="{{ forloop.counter0 }}"
+                    aria-label="Show banner {{ forloop.counter }}">
+                </button>
+
+                {% endfor %}
+
+            </div>
+            {% endif %}
+
+        </div>
+
+        {% else %}
+
+        <!-- Default banner when no active banner is uploaded -->
+
+        <div class="hero-banner">
+
+            <div class="hero-copy">
+
+                <span class="eyebrow">ROOTED IN NATURE</span>
+
+                <h1>
+                    Goodness that<br>
+                    <em>grows with you.</em>
+                </h1>
+
+                <p>
+                    Wholesome grains, traditional goodness and
+                    handcrafted essentials for a more mindful way of living.
+                </p>
+
+                <a class="btn-primary-custom"
+                   href="{% url 'catalog:list' %}">
+                    SHOP NOW <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="hero-art">
+                <img
+                    src="https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=1000&q=85"
+                    alt="Natural grains, spices and seeds">
+            </div>
+
+            <span class="leaf leaf-one">✿</span>
+            <span class="leaf leaf-two">✿</span>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+
+<!-- =====================================
+     SHOP BY COLLECTION
+===================================== -->
+
+<section class="container category-strip">
+
+    <div class="section-heading compact">
+
+        <div>
+            <span class="eyebrow">SHOP BY COLLECTION</span>
+            <h2>Nature's little treasures</h2>
+        </div>
+
+        <a class="view-all" href="{% url 'catalog:list' %}">
+            View all collections →
+        </a>
+
+    </div>
+
+    <div class="round-categories">
+
+        {% for category in categories %}
+
+        <a class="round-category"
+           href="{% url 'catalog:list' %}?category={{ category.slug }}">
+
+            <span class="round-image">
+
+                {% if category.image %}
+
+                <img src="{{ category.image.url }}"
+                     alt="{{ category.name }}">
+
+                {% else %}
+
+                <span class="category-symbol">❋</span>
+
+                {% endif %}
+
+            </span>
+
+            <b>{{ category.name }}</b>
+
+        </a>
+
+        {% empty %}
+
+        <a class="round-category"
+           href="{% url 'catalog:list' %}?category=siri-dhanaya">
+
+            <span class="round-image">
+                <span class="category-symbol">🌾</span>
+            </span>
+
+            <b>Siri Dhanaya</b>
+
+        </a>
+
+        <a class="round-category"
+           href="{% url 'catalog:list' %}?category=handcrafted-products">
+
+            <span class="round-image">
+                <span class="category-symbol">🧺</span>
+            </span>
+
+            <b>Handcrafted</b>
+
+        </a>
+
+        <a class="round-category"
+           href="{% url 'catalog:list' %}">
+
+            <span class="round-image">
+                <span class="category-symbol">🌿</span>
+            </span>
+
+            <b>Natural Living</b>
+
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     BEST SELLING PRODUCTS
+===================================== -->
+
+<section class="container product-section">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="eyebrow">LOVED BY OUR COMMUNITY</span>
+            <h2>Best selling products</h2>
+        </div>
+
+        <div class="slider-arrows">
+
+            <button type="button"
+                    data-scroll="bestsellers"
+                    data-dir="-1"
+                    aria-label="Scroll left">
+                ‹
+            </button>
+
+            <button type="button"
+                    data-scroll="bestsellers"
+                    data-dir="1"
+                    aria-label="Scroll right">
+                ›
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="product-track" id="bestsellers">
+
+        {% for product in products %}
+
+        <article class="product-card">
+
+            <a class="product-image"
+               href="{{ product.get_absolute_url }}">
+
+                {% if product.image %}
+
+                <img src="{{ product.image.url }}"
+                     alt="{{ product.name }}">
+
+                {% else %}
+
+                <div class="image-placeholder">
+                    ✿
+                    <small>PRAKRUTHI LIVING</small>
+                </div>
+
+                {% endif %}
+
+                {% if product.compare_at_price %}
+                <span class="product-badge">SPECIAL</span>
+                {% endif %}
+
+            </a>
+
+            <div class="product-info">
+
+                <a href="{{ product.get_absolute_url }}"
+                   class="product-name">
+                    {{ product.name }}
+                </a>
+
+                <div class="product-price">
+
+                    ₹{{ product.price }}
+
+                    {% if product.compare_at_price %}
+                    <del>₹{{ product.compare_at_price }}</del>
+                    {% endif %}
+
+                </div>
+
+                <form method="post"
+                      action="{% url 'cart:add' product.id %}">
+
+                    {% csrf_token %}
+
+                    <input type="hidden"
+                           name="quantity"
+                           value="1">
+
+                    <button class="add-button"
+                            {% if not product.in_stock %}disabled{% endif %}>
+
+                        {% if product.in_stock %}
+                        Add to cart
+                        {% else %}
+                        Out of stock
+                        {% endif %}
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="empty-products">
+
+            <h3>Your next favourite starts here.</h3>
+
+            <p>
+                Add products in Django Admin and mark them
+                as featured to display them here.
+            </p>
+
+            <a class="btn-primary-custom"
+               href="{% url 'catalog:list' %}">
+                Explore the shop
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     OUR BRAND STORY
+===================================== -->
+
+<section class="story-band" id="our-story">
+
+    <div class="container story-grid">
+
+        <div class="story-photo">
+
+            <img
+                src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1100&q=85"
+                alt="Green fields and sustainable farming">
+
+        </div>
+
+        <div class="story-copy">
+
+            <span class="eyebrow">
+                A JOURNEY TOWARDS HEALTH & SUSTAINABILITY
+            </span>
+
+            <h2>
+                Rooted in nature,<br>
+                <em>growing with tradition.</em>
+            </h2>
+
+            <span class="short-rule"></span>
+
+            <p>
+                At Prakruthi Living, we believe everyday choices
+                can make a meaningful difference. We celebrate
+                traditional grains, natural ingredients and the
+                hands that create beautiful, useful things.
+            </p>
+
+            <p>
+                From our <strong>Siri Dhanaya</strong> collection
+                to our <strong>Handcrafted Products</strong>,
+                every choice is an invitation to live a little
+                closer to nature.
+            </p>
+
+            <a class="text-arrow"
+               href="{% url 'catalog:list' %}">
+
+                Discover our collections <span>→</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     POPULAR CATEGORIES
+===================================== -->
+
+<section class="container feature-categories">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="eyebrow">EXPLORE OUR WORLD</span>
+            <h2>Popular categories</h2>
+        </div>
+
+        <div class="slider-arrows">
+
+            <button data-scroll="category-cards"
+                    data-dir="-1"
+                    aria-label="Scroll left">
+                ‹
+            </button>
+
+            <button data-scroll="category-cards"
+                    data-dir="1"
+                    aria-label="Scroll right">
+                ›
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="category-cards" id="category-cards">
+
+        <a class="feature-category"
+           href="{% url 'catalog:list' %}?category=siri-dhanaya">
+
+            <img
+                src="https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=900&q=80"
+                alt="Traditional spices and ingredients">
+
+            <span>
+                <b>Siri Dhanaya</b>
+                <small>Explore collection →</small>
+            </span>
+
+        </a>
+
+        <a class="feature-category"
+           href="{% url 'catalog:list' %}?category=handcrafted-products">
+
+            <img
+                src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=900&q=80"
+                alt="Handcrafted natural homeware">
+
+            <span>
+                <b>Handcrafted products</b>
+                <small>Explore collection →</small>
+            </span>
+
+        </a>
+
+        <a class="feature-category"
+           href="{% url 'catalog:list' %}">
+
+            <img
+                src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80"
+                alt="Fresh wholesome food">
+
+            <span>
+                <b>Everyday goodness</b>
+                <small>Explore collection →</small>
+            </span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     POPULAR PRODUCTS
+===================================== -->
+
+<section class="container product-section popular-products">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="eyebrow">THOUGHTFULLY CHOSEN</span>
+            <h2>Our popular products</h2>
+        </div>
+
+        <a class="view-all"
+           href="{% url 'catalog:list' %}">
+            Shop all products →
+        </a>
+
+    </div>
+
+    <div class="product-grid">
+
+        {% for product in products|slice:":4" %}
+
+        <article class="product-card">
+
+            <a class="product-image"
+               href="{{ product.get_absolute_url }}">
+
+                {% if product.image %}
+
+                <img src="{{ product.image.url }}"
+                     alt="{{ product.name }}">
+
+                {% else %}
+
+                <div class="image-placeholder">✿</div>
+
+                {% endif %}
+
+            </a>
+
+            <div class="product-info">
+
+                <a href="{{ product.get_absolute_url }}"
+                   class="product-name">
+                    {{ product.name }}
+                </a>
+
+                <div class="product-price">
+                    ₹{{ product.price }}
+                </div>
+
+                <form method="post"
+                      action="{% url 'cart:add' product.id %}">
+
+                    {% csrf_token %}
+
+                    <input type="hidden"
+                           name="quantity"
+                           value="1">
+
+                    <button class="add-button"
+                            {% if not product.in_stock %}disabled{% endif %}>
+                        {% if product.in_stock %}
+                        Add to cart
+                        {% else %}
+                        Out of stock
+                        {% endif %}
+                    </button>
+
+                </form>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <p class="muted">
+            Featured products will appear here once added
+            in the admin panel.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     BRAND PROMISE
+===================================== -->
+
+<section class="promise-strip">
+
+    <div class="container promise-grid">
+
+        <div>
+            <span>🌱</span>
+            <b>Nature-inspired choices</b>
+            <small>Thoughtful products for everyday life</small>
+        </div>
+
+        <div>
+            <span>🌾</span>
+            <b>Tradition & goodness</b>
+            <small>Celebrating time-honoured practices</small>
+        </div>
+
+        <div>
+            <span>🤲</span>
+            <b>Made with care</b>
+            <small>Supporting makers and mindful craft</small>
+        </div>
+
+        <div>
+            <span>📦</span>
+            <b>Delivered to your door</b>
+            <small>A simple, secure shopping experience</small>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
