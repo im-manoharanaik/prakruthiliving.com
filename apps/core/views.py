@@ -19,3 +19,11 @@ def home(request):
 
 
     return render(request, "core/home.html", {"products": products, "categories": categories,"hero_slides": hero_slides})
+
+
+def terms_conditions(request):
+    return render(request, "core/terms_conditions.html")
+
+
+def refund_policy(request):
+    return render(request, "core/refund_policy.html")

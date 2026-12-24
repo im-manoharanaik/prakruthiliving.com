@@ -1,0 +1,201 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Refunds & Cancellations | {{ site_setting.brand_name|default:"Prakruthi Living" }}
+{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+    <div class="mx-auto" style="max-width: 950px;">
+
+        <!-- PAGE HEADING -->
+        <p class="text-uppercase text-success fw-semibold">
+            {{ site_setting.brand_name|default:"Prakruthi Living" }}
+        </p>
+
+        <h1 class="mb-3">Refunds & Cancellations</h1>
+
+        <p class="text-muted">
+            Last updated: 24 December 2026
+        </p>
+
+        <p>
+            At {{ site_setting.brand_name|default:"Prakruthi Living" }},
+            customer satisfaction is important to us.
+            This policy explains how order cancellations, returns,
+            replacements and refunds are handled.
+        </p>
+
+        <hr>
+
+        <h4>1. Order Cancellation</h4>
+        <p>
+            Customers may request cancellation before an order is
+            dispatched by contacting our customer support team with
+            their order number.
+        </p>
+        <p>
+            Once an order has been dispatched, cancellation may no
+            longer be possible. In such cases, please contact us
+            for assistance.
+        </p>
+        <p>
+            Approved cancellations of prepaid orders will be refunded
+            to the original payment method, subject to payment
+            provider processing timelines.
+        </p>
+
+        <h4>2. Damaged, Defective or Incorrect Products</h4>
+        <p>
+            If you receive a damaged, defective, missing or incorrect
+            product, please contact us within 48 hours of delivery.
+        </p>
+
+        <p>Please provide:</p>
+        <ul>
+            <li>Your order number.</li>
+            <li>Photographs or videos showing the issue.</li>
+            <li>A brief description of the problem.</li>
+        </ul>
+
+        <p>
+            After verification, we will determine whether a replacement,
+            refund or another suitable resolution is appropriate.
+        </p>
+
+        <h4>3. Return Eligibility</h4>
+        <p>
+            Due to the nature of food and hygiene-sensitive products,
+            opened, used or consumed food products generally cannot
+            be returned unless they are defective, damaged, incorrect
+            or otherwise eligible for a remedy under applicable law.
+        </p>
+
+        <p>
+            For eligible non-food products, unused items in their
+            original packaging may be considered for return within
+            7 days of delivery, subject to prior approval and
+            product-specific conditions.
+        </p>
+
+        <p>
+            Certain handcrafted or made-to-order products may have
+            additional return restrictions, which will be communicated
+            where applicable.
+        </p>
+
+        <h4>4. Non-Returnable Items</h4>
+        <ul>
+            <li>Opened or partially consumed food products.</li>
+            <li>Products damaged due to improper handling after delivery.</li>
+            <li>Products returned without prior approval.</li>
+            <li>Customised or made-to-order products, except where
+                required by applicable law or where the product is defective.</li>
+        </ul>
+
+        <h4>5. Refund Process</h4>
+        <p>
+            Once a return or refund request is reviewed and approved,
+            the refund will be initiated to the original payment method
+            wherever possible.
+        </p>
+
+        <p>
+            We aim to initiate approved refunds within 5–7 business days.
+            The time taken for the amount to appear in your account
+            depends on your bank, card issuer or payment service provider.
+        </p>
+
+        <p>
+            If a refund is delayed beyond the expected period, please
+            contact our customer support team.
+        </p>
+
+        <h4>6. Shipping Charges</h4>
+        <p>
+            Original delivery charges may not be refundable for
+            customer-requested cancellations or returns. However,
+            where the return or replacement is due to our error,
+            damaged goods or an incorrect product, applicable
+            delivery charges will be addressed appropriately.
+        </p>
+
+        <h4>7. How to Request a Refund or Return</h4>
+        <p>
+            Contact our support team with your order number and
+            the reason for your request. Please retain the original
+            packaging and product until the request has been reviewed.
+        </p>
+
+        <!-- DYNAMIC COMPANY CONTACT INFORMATION -->
+        <hr class="my-5">
+
+        <div class="p-4 rounded-3" style="background:#f5f5ed;">
+
+            <h4 class="mb-3">8. Contact Us</h4>
+
+            <h5 class="text-success mb-1">
+                {{ site_setting.brand_name|default:"Prakruthi Living" }}
+            </h5>
+
+            {% if site_setting.company_name %}
+                <p class="mb-3">
+                    <strong>Owned and operated by:</strong><br>
+                    {{ site_setting.company_name }}
+                </p>
+            {% endif %}
+
+            {% if site_setting.address %}
+                <p class="mb-2">
+                    <strong>Address:</strong><br>
+                    {{ site_setting.address }}
+                </p>
+            {% endif %}
+
+            {% if site_setting.email %}
+                <p class="mb-2">
+                    <strong>Email:</strong><br>
+                    <a href="mailto:{{ site_setting.email }}">
+                        {{ site_setting.email }}
+                    </a>
+                </p>
+            {% endif %}
+
+            {% if site_setting.phone %}
+                <p class="mb-2">
+                    <strong>Phone:</strong><br>
+                    <a href="tel:{{ site_setting.phone }}">
+                        {{ site_setting.phone }}
+                    </a>
+                </p>
+            {% endif %}
+
+            {% if site_setting.whatsapp_number %}
+                <p class="mb-2">
+                    <strong>WhatsApp:</strong><br>
+                    <a
+                        href="https://wa.me/{{ site_setting.whatsapp_number }}"
+                        target="_blank"
+                        rel="noopener">
+                        Chat with us on WhatsApp
+                    </a>
+                </p>
+            {% endif %}
+
+            {% if site_setting.website_url %}
+                <p class="mb-0">
+                    <strong>Website:</strong><br>
+                    <a href="{{ site_setting.website_url }}">
+                        {{ site_setting.website_url }}
+                    </a>
+                </p>
+            {% endif %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
